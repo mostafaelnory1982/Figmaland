@@ -1,0 +1,1081 @@
+@import 'variables';
+
+// css reset
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: $font-main;
+    color: $text-color;
+    background-color: $background-light;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+html {
+    scroll-behavior: smooth; 
+    scroll-padding-top: 100px; 
+}
+// common-classes
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.cta-button {
+    background-color: $Primary-Color;
+    color: $background-light;
+    font-size: 1rem;
+    font-weight: 500;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    transition: 300ms, ease-in-out;
+    border-radius: 48px;
+    padding: 12px 24px;
+
+    &:hover {
+        background-color: $Primary-600;
+    }
+}
+
+.section-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+
+    h2 {
+        font-family: $font-main;
+        font-size: 3rem;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 3.4375rem;
+        letter-spacing: 0.0125rem;
+        text-align: center;
+        color: $text-color;
+    }
+
+    p {
+        font-family: Montserrat;
+        font-size: 1.75rem;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 2.5rem;
+        /* 142.857% */
+        letter-spacing: 0.0125rem;
+        text-align: center;
+        color: $text-secondry-color;
+    }
+}
+
+input {
+    display: flex;
+    padding: 1.1875rem 1.25rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.9375rem;
+    align-self: stretch;
+    border-radius: 2.4375rem;
+    border: 1px solid #E8E8E8;
+    background: #F5F5F5;
+}
+
+textarea {
+    display: flex;
+    padding: 1.4375rem 1.25rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.9375rem;
+    align-self: stretch;
+    border: 1px solid #E8E8E8;
+    background: #F5F5F5;
+    border-radius: 1rem;
+
+}
+
+// Header
+header {
+    position: relative;
+    min-height: 100vh;
+}
+
+// navbar
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    background: rgba(37, 43, 66, 0.9); // لون الدارك باكجراوند بس شفاف شوية
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+    .navbar-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-block: 1.5rem;
+        width: $container-width;
+        margin: auto;
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+
+            li a {
+                color: $background-light;
+                transition: 300ms ease-in-out;
+
+                &:hover , &.active{
+                    color: $Secondary-Color;
+                    border-bottom: 2px solid $Secondary-600;
+                }
+
+
+            }
+        }
+
+        .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1000;
+
+    .line {
+        width: 25px;
+        height: 3px;
+        background-color: #fff; // لون الأيقونة
+        transition: 0.3s ease;
+    }
+}
+
+        .logo {
+            height: 64px;
+            display: flex;
+            align-items: center;
+
+            img {
+                height: 100%;
+                width: auto;
+                object-fit: contain;
+            }
+        }
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            color: $background-light;
+
+            img {
+                transition: 300ms ease-in-out;
+
+                &:hover {
+                    opacity: .7;
+                }
+            }
+        }
+
+    }
+
+
+}
+
+// hero
+.hero {
+    background-image: url('../Assets/Hero-desktop.png');
+
+
+    background-size: cover;
+    background-position: bottom;
+    background-repeat: no-repeat;
+    height: 100vh;
+    color: $background-light;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5rem;
+        max-width: 800px;
+        padding: 0 20px;
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        p {
+            font-size: 1.25rem;
+            max-width: 500px;
+        }
+    }
+}
+
+// features
+
+.features {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: stretch;
+    padding-top: 5rem;
+
+    .features-content {
+        display: flex;
+        align-items: flex-start;
+        gap: 3.25rem;
+        padding-block: 5rem;
+
+        .feature-card {
+            display: flex;
+            width: 16rem;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.625rem;
+
+            h3 {
+                font-size: 1.25rem;
+                font-style: normal;
+                font-weight: 400;
+                text-align: center;
+                color: $text-color;
+            }
+
+            p {
+                text-align: center;
+                font-size: 1.125rem;
+                font-weight: 400;
+                font-style: normal;
+                color: $text-secondry-color;
+            }
+
+            img {
+                width: 4rem;
+                height: 4rem;
+                object-fit: contain;
+            }
+        }
+    }
+}
+
+// video-section
+.video-section {
+    display: flex;
+    padding: 14rem 5rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.625rem;
+    align-self: stretch;
+
+    .video-wrapper {
+        position: relative;
+
+        img {
+            border-radius: 5rem;
+            box-shadow: 0 8.148px 63.145px 0 rgba(0, 0, 0, 0.12);
+        }
+
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: $Primary-Color;
+            display: flex;
+            width: 12rem;
+            height: 12rem;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            border-radius: 50%;
+
+            transition: 300ms ease-in-out;
+
+            &:hover {
+                background-color: $Primary-600;
+            }
+        }
+    }
+}
+
+// media-text
+.media-text {
+    display: flex;
+    padding: 5rem 14rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.625rem;
+    align-self: stretch;
+
+    .media-text-container {
+        display: flex;
+        padding: 2.6875rem 0;
+        align-items: center;
+        gap: 3.125rem;
+
+        .intro {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2rem;
+
+            h2 {
+                font-size: 3rem;
+                font-weight: 700;
+                line-height: 3.45rem;
+                color: $text-color;
+            }
+
+            p {
+                font-size: 1.5rem;
+                font-weight: 400;
+                color: $text-secondry-color;
+            }
+
+            span {
+                font-size: 1.25rem;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 1.75rem;
+                /* 140% */
+                letter-spacing: 0.00625rem;
+                color: $Secondary-Color;
+            }
+
+            .subscribe-form {
+                display: flex;
+                padding: 2.125rem 0;
+                align-items: center;
+                gap: 0.75rem;
+
+                input {
+                    display: flex;
+                    width: 17.0625rem;
+                    padding: 1.1875rem 2.4375rem;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 4rem;
+                    border-radius: 2.4375rem;
+                    border: 1px solid #E8E8E8;
+                    background: #F4F4F4;
+                }
+
+                button {
+                    display: flex;
+                    padding: 1.1875rem 2.375rem;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 0.625rem;
+                }
+            }
+        }
+    }
+
+    .media {
+        width: 40rem;
+        height: 100%
+    }
+}
+
+// partners
+
+.partners-container {
+    display: flex;
+    padding: 5rem 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 5rem;
+    align-self: stretch;
+
+    .partner-logos {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        justify-items: center;
+        gap: 3rem;
+        width: $container-width;
+        margin: 0 auto;
+
+        img {
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: 0.3s;
+
+            &:hover {
+                filter: grayscale(0%);
+                opacity: 1;
+            }
+        }
+    }
+}
+
+// testimonials
+.testimonials {
+    display: flex;
+    padding: 6.25rem 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 5rem;
+    align-self: stretch;
+
+    .testimonials-cards-wrapper {
+        display: flex;
+        width: 100%;
+        align-items: flex-start;
+        gap: 1.5rem;
+        padding-block: 1.5rem;
+
+        .testimonial-card {
+            flex-grow: 1;
+            display: flex;
+            padding: 1.5rem;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            flex: 1 0 0;
+            box-shadow: 0 13px 19px 0 rgba(0, 0, 0, 0.07);
+            border-radius: 2rem;
+
+            img {
+                height: 64px;
+                width: auto;
+                object-fit: contain;
+            }
+
+            .testimonial-quote {
+                color: var(--second-text, #374754);
+                text-align: center;
+
+                /* H4 */
+                font-family: Montserrat;
+                font-size: 1.75rem;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 2.5rem;
+                /* 142.857% */
+                letter-spacing: 0.0125rem;
+            }
+
+            .testimonial-author {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                gap: 0.8125rem;
+
+                img {
+                    width: 3.125rem;
+                    height: 3.125rem;
+                    flex-shrink: 0;
+                    object-fit: contain;
+                    border-radius: 50%;
+                }
+
+                .author-bio {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+
+                    .author-name {
+                        color: var(--second-text, #374754);
+
+                        /* H5 */
+                        font-family: Montserrat;
+                        font-size: 1rem;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 1.4375rem;
+                        /* 143.75% */
+                        letter-spacing: 0.00625rem;
+                    }
+
+                    .author-title {
+                        color: var(--text, #252B42);
+
+                        /* Link */
+                        font-family: Montserrat;
+                        font-size: 0.9375rem;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 1.75rem;
+                        /* 186.667% */
+                        letter-spacing: 0.0125rem;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// pricing
+.pricing {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+    background: $background-dark;
+
+    .pricing-container {
+        display: flex;
+        padding: 6.25rem 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 5rem;
+        align-self: stretch;
+
+        .section-head {
+
+            h2,
+            p {
+                color: #fff;
+            }
+        }
+
+        .pricing-cards-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 3.125rem;
+
+            .pricing-card {
+                display: flex;
+                width: 20.9375rem;
+                padding: 2.5rem;
+                flex-direction: column;
+                align-items: center;
+                gap: 1.875rem;
+                border-radius: 0.625rem;
+                border: 1px solid #DEDEDE;
+                background: var(--light-background, #FFF);
+                box-shadow: 0 13px 19px 0 rgba(0, 0, 0, 0.07);
+
+                .plan-name {
+                    color: var(--text, #252B42);
+
+                    /* H3 */
+                    font-family: Montserrat;
+                    font-size: 1.25rem;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: 1.75rem;
+                    /* 140% */
+                    letter-spacing: 0.00625rem;
+                }
+
+                .Plan-description {
+                    color: var(--second-text, #374754);
+                    text-align: center;
+
+                    /* H5 */
+                    font-family: Montserrat;
+                    font-size: 1rem;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: 1.4375rem;
+                    /* 143.75% */
+                    letter-spacing: 0.00625rem;
+                }
+
+                .plan-price {
+                    .currency {
+                        color: var(--text, #252B42);
+
+                        /* H3 */
+                        font-family: Montserrat;
+                        font-size: 1.25rem;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 1.75rem;
+                        /* 140% */
+                        letter-spacing: 0.00625rem;
+                    }
+
+                    .amount {
+                        color: var(--text, #252B42);
+
+                        /* H1 */
+                        font-family: Montserrat;
+                        font-size: 4.625rem;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 5.25rem;
+                        /* 113.514% */
+                        letter-spacing: 0.0125rem;
+                    }
+
+                    .duration {
+                        color: var(--second-text, #374754);
+
+                        /* H5 */
+                        font-family: Montserrat;
+                        font-size: 1rem;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 1.4375rem;
+                        /* 143.75% */
+                        letter-spacing: 0.00625rem;
+                    }
+                }
+
+                .plan-features {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    align-self: stretch;
+
+                    li {
+                        display: flex;
+                        padding: 0.625rem;
+                        align-items: center;
+                        gap: 0.625rem;
+                        color: var(--text, #252B42);
+
+                        /* Link */
+                        font-family: Montserrat;
+                        font-size: 0.9375rem;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 1.75rem;
+                        /* 186.667% */
+                        letter-spacing: 0.0125rem;
+                    }
+
+
+                }
+
+                .cta-button {
+                    width: 100%;
+                }
+            }
+
+            .pricing-card-featured {
+                @extend .pricing-card;
+                background-color: $Primary-Color;
+                border: none; // عشان نشيل البوردر الرمادي بما إن الخلفية بقت ملونة
+
+                // لازم نستهدف الكلاسات اللي جوه بالاسم عشان نغطي الألوان القديمة
+                .plan-name,
+                .Plan-description,
+                .plan-price .currency,
+                .plan-price .amount,
+                .plan-price .duration,
+                .plan-features li {
+                    color: #fff !important; // الـ !important هنا اختيارية لو الـ Nesting بتاعك قوي
+                }
+
+                .cta-button {
+                    background-color: #fff;
+                    color: $Primary-Color;
+
+                    &:hover {
+                        background-color: #f4f4f4; // تغيير بسيط عند الهوفر
+                        color: $Primary-Color;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// contact-us
+.contact-us {
+    display: flex;
+    width: 100%;
+    padding: 3.25rem 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 6.25rem;
+
+    .contact-us-container {
+        width: $container-width;
+        display: flex;
+        align-items: center;
+        gap: 3.125rem;
+        margin-block: 3.25rem;
+
+        .form-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            padding: 2rem;
+            align-items: center;
+            align-self: stretch;
+            border-radius: 1.25rem;
+            border: 1px solid #DDD;
+            background: #FFF;
+
+            /* SHADOW */
+            box-shadow: 0 13px 19px 0 rgba(0, 0, 0, 0.07);
+
+            form {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+                align-self: stretch;
+            }
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            align-items: center; // 👈 غير دي من flex-start لـ center عشان تسنتر الأيقونات والخريطة
+            gap: 3rem;
+            flex: 1;
+
+            .contact-items-wrapper {
+                display: flex;
+                align-items: flex-start; // 👈 عشان لو في نص أطول من التاني، يبدأوا كلهم من نفس الخط فوق
+                justify-content: space-between; // 👈 دي اللي هتوزعهم وتخلي مسافات متساوية بينهم
+                width: 100%; // 👈 عشان يفرشوا بعرض الخريطة
+                // شيل الـ gap: 1rem من هنا
+
+                .contact-item {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 0.625rem;
+                    flex: 1; // 👈 التريكة دي بتخلي كل عنصر ياخد 33% من المساحة فما يدخلوش في بعض
+
+                    img {
+                        width: 2rem;
+                        height: 2rem;
+                    }
+
+                    p {
+                        color: var(--second-text, #374754);
+                        text-align: center;
+                        /* H5 */
+                        font-family: Montserrat;
+                        font-size: 1rem;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 1.4375rem;
+                        letter-spacing: 0.00625rem;
+
+                        max-width: 250px; // 👈 ضيف دي عشان عنوان أمريكا الطويل ده ينزل على سطرين شيك
+                    }
+                }
+            }
+
+            .map-wrapper img {
+                border-radius: 2rem;
+            }
+
+            .social-links {
+                display: flex;
+                width: 100%;
+                align-items: flex-start;
+                gap: 1.5rem;
+
+                a {
+                    display: inline-flex; // عشان الأيقونة تتسنتر
+                    transition: 300ms ease-in-out;
+
+                    img {
+                        width: 2rem; // حدد مقاس الأيقونة هنا
+                        height: 2rem;
+
+                        // 1. الفلتر السحري اللي بيحول الأبيض لأزرق براند (bright blue)
+                        // ملاحظة: هذا الفلتر لدرجة أزرق تقريبية (#007bff)، جربه أولاً
+                        filter: invert(48%) sepia(87%) saturate(1633%) hue-rotate(193deg) brightness(101%) contrast(106%);
+                    }
+
+                    // 2. حركة الهوفر عشان الزرار "ينطق"
+                    &:hover img {
+                        // ممكن تخلي الهوفر يغمق اللون شوية بفلتر تاني
+                        filter: invert(48%) sepia(87%) saturate(1633%) hue-rotate(210deg) brightness(85%) contrast(106%);
+                        transform: scale(1.1); // حركة شياكة
+                    }
+                }
+            }
+        }
+    }
+}
+
+// main-footer
+.main-footer {
+    display: flex;
+    padding: 9.375rem 0;
+    flex-direction: column;
+    align-items: center;
+    align-self: stretch;
+    background: var(--Dark-background, #252B42);
+    color: white;
+
+    .footer-wrapper {
+        display: flex;
+        align-items: flex-start;
+        gap: 7.8125rem;
+    }
+
+    .footer-col {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.9375rem;
+
+        h4 {
+            color: var(--Light-text, #FFF);
+
+            /* H3 */
+            font-family: Montserrat;
+            font-size: 1.25rem;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 1.75rem;
+            /* 140% */
+            letter-spacing: 0.00625rem;
+        }
+
+        li {
+            color: var(--Light-text, #FFF);
+
+            /* Link */
+            font-family: Montserrat;
+            font-size: 0.9375rem;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 1.75rem;
+            /* 186.667% */
+            letter-spacing: 0.0125rem;
+        }
+    }
+
+    .contact-col {
+
+        // تنسيق العنوان والتليفون
+        .contact-item {
+            display: flex;
+            align-items: center; // عشان الأيقونة تبقى على نفس خط النص
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+
+            img {
+                width: 1.5rem;
+                height: 1.5rem;
+                object-fit: contain;
+            }
+
+            p {
+                color: var(--Light-text, #FFF);
+                font-family: Montserrat;
+                font-size: 0.9375rem;
+                font-weight: 400;
+                line-height: 1.75rem;
+                letter-spacing: 0.0125rem;
+            }
+        }
+
+        // 👈 التريكة كلها هنا: رصة السوشيال ميديا
+        .social-icons {
+            display: flex;
+            flex-direction: row; // دي اللي هتشقلبهم وتخليهم جنب بعض!
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem; // مسافة تبعدهم عن التليفون
+
+            a {
+                display: inline-flex;
+                transition: 300ms ease-in-out;
+
+                img {
+                    width: 2rem;
+                    height: 2rem;
+                    object-fit: contain;
+                }
+
+                &:hover {
+                    transform: scale(1.1); // حركة الهوفر المعتادة
+                }
+            }
+        }
+    }
+}
+
+// ==========================================
+// 📱 MOBILE RESPONSIVE (MAX-WIDTH: 768px)
+// ==========================================
+@media (max-width: 768px) {
+    // 1. تصغير الخط الأساسي عشان الـ rem يظبط نفسه أوتوماتيك في الموقع كله
+    html {
+        font-size: 13px; 
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+
+    // 2. الضربة القاضية لأي عرض ثابت (Fixed Width)
+    .container,
+    .navbar-content,
+    .partner-logos,
+    .contact-us-container {
+        width: 100% !important; // نجبرهم ياخدوا عرض الشاشة بس
+        padding-left: 1.5rem !important; // مسافة أمان عشان الكلام مايلزقش في الشاشة
+        padding-right: 1.5rem !important;
+    }
+
+    // 2. النافبار والهامبرجر منيو
+    nav {
+        .navbar-content {
+            flex-wrap: wrap; // 👈 التريكة اللي بتخلي المنيو تنزل تحت اللوجو
+            padding-block: 1rem;
+
+            .logo {
+                order: 1;
+                height: 40px;
+
+            }
+
+            .hamburger {
+                order: 2;
+                display: flex; // إظهار أيقونة الهامبرجر
+            }
+
+            .nav-links {
+                order: 3;
+                display: none; // مخفي في العادي
+                width: 100%;
+                flex-direction: column;
+                padding-top: 1.5rem;
+                gap: 1.5rem;
+            }
+
+            .social-links {
+                order: 4;
+                display: none; // مخفي في العادي
+                width: 100%;
+                justify-content: center;
+                padding-top: 1.5rem;
+            }
+
+            // لما المنيو تفتح (عن طريق الجافاسكريبت)
+            &.active {
+                background: rgba(37, 43, 66, 0.98); 
+                padding-bottom: 2rem;
+                border-radius: 0 0 1rem 1rem;
+                
+                .nav-links, .social-links {
+                    display: flex; // إظهار اللينكات
+                }
+
+                // أنيميشن علامة الـ X للهامبرجر
+                .hamburger .line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+                .hamburger .line:nth-child(2) { opacity: 0; }
+                .hamburger .line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+            }
+        }
+    }
+
+    // 3. الهيرو سكشن
+    .hero {
+        .hero-content {
+            h1 {
+                font-size: 2.8rem;
+            }
+            p {
+                font-size: 1.1rem;
+            }
+        }
+    }
+
+    // 4. تحويل كل حاجة مرصوصة بالعرض لـ الطول (Column)
+    .features .features-content,
+    .media-text .media-text-container,
+    .testimonials .testimonials-cards-wrapper,
+    .pricing .pricing-container .pricing-cards-wrapper,
+    .contact-us .contact-us-container,
+    .contact-us .contact-us-container .contact-details .contact-items-wrapper,
+    .main-footer .footer-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 3rem;
+        text-align: center;
+    }
+
+    // 5. تظبيط العرض (Width) للكروت والصور والفورم
+    .media-text .media {
+        width: 100%;
+    }
+
+    .pricing-card, 
+    .pricing-card-featured, 
+    .contact-us .contact-us-container .form-wrapper, 
+    .contact-us .contact-us-container .contact-details {
+        width: 100%;
+    }
+
+    // 6. تظبيط الفورم بتاعت الـ Subscribe
+    .media-text .media-text-container .intro .subscribe-form {
+        flex-direction: column;
+        width: 100%;
+        gap: 1.5rem;
+        
+        input, button {
+            width: 100%;
+        }
+    }
+
+    // 7. الفيديو (تصغير البادينج وزرار البلاي)
+    .video-section {
+        padding: 5rem 2rem;
+        .video-wrapper .play-btn {
+            width: 5rem;
+            height: 5rem;
+            img {
+                width: 1.5rem;
+            }
+        }
+    }
+
+    // 8. اللوجوهات (جريد عمودين بدل 4)
+    .partners-container .partner-logos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    // 9. الفوتر (توسيط العناصر)
+    .main-footer {
+        padding: 5rem 0;
+        .footer-col {
+            align-items: center;
+            text-align: center;
+        }
+    }
+}
